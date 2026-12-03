@@ -114,6 +114,11 @@
             #print-area .brand-link { font-size: 12px; color: #6c757d; text-decoration: none; }
             #print-area .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 15px; }
             #print-area .manager-info .names { color: #0f172a; font-weight: 700; font-size: 15px; }
+            body.print-en #print-area .print-edition-ko { display: none !important; }
+            body:not(.print-en) #print-area .print-edition-en { display: none !important; }
+            #print-area .print-edition-en th,
+            #print-area .print-edition-en td { word-break: normal; overflow-wrap: anywhere; }
+            #print-area .print-edition-en .title-section h1 { font-size: 18px; line-height: 1.35; }
         }
     </style>
 </head>
@@ -427,8 +432,14 @@
                 <h2 class="text-2xl sm:text-3xl font-bold mt-2">세부 일정 (안)</h2>
                 <p class="text-slate-500 text-sm mt-1">매일 09:00 등원 ~ 16:30 귀가 · 중식 포함 · 숙박 없음</p>
             </div>
-            <div class="text-center sm:text-right shrink-0 no-print">
-                <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md hover:bg-slate-700 transition"><i class="fa-solid fa-print"></i> 제안서(요약) 인쇄하기</button>
+            <div class="text-center sm:text-right shrink-0 no-print space-y-2">
+                <div class="inline-flex rounded-lg border border-slate-200 overflow-hidden text-xs font-bold" role="group" aria-label="Print language">
+                    <button type="button" id="print-lang-ko" onclick="setPrintLang('ko')" class="px-3 py-1.5 bg-[#004098] text-white">한국어</button>
+                    <button type="button" id="print-lang-en" onclick="setPrintLang('en')" class="px-3 py-1.5 bg-white text-slate-600">English</button>
+                </div>
+                <div>
+                    <button type="button" id="btn-print-summary" onclick="handlePrint()" class="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md hover:bg-slate-700 transition"><i class="fa-solid fa-print"></i> <span id="btn-print-summary-label">제안서(요약) 인쇄하기</span></button>
+                </div>
                 <p class="md:hidden mt-2 text-xs text-slate-500 leading-relaxed">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p>
             </div>
         </div>
@@ -657,6 +668,15 @@
             <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><p class="text-sky-200 text-xs font-bold uppercase tracking-wide">Who</p><p class="font-bold mt-1">Local grades 4–6 (± younger with check)</p></div>
             <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><p class="text-sky-200 text-xs font-bold uppercase tracking-wide">Next</p><p class="font-bold mt-1">Confirm dates · venue · then quote</p></div>
         </div>
+        <div class="mt-8 flex flex-wrap items-center gap-3 no-print">
+            <button type="button" onclick="handlePrint('en')" class="inline-flex items-center gap-2 bg-white text-[#004098] hover:bg-sky-50 font-bold text-sm px-5 py-2.5 rounded-full shadow-md">
+                <i class="fa-solid fa-print"></i> Download English Summary (PDF / Print)
+            </button>
+            <button type="button" onclick="handlePrint('ko')" class="inline-flex items-center gap-2 bg-white/10 border border-white/30 hover:bg-white/20 text-white font-bold text-sm px-5 py-2.5 rounded-full">
+                한국어 요약 인쇄
+            </button>
+        </div>
+        <p class="mt-3 text-xs text-slate-400 no-print">For Andy &amp; native teachers — same A4 layout as the Korean proposal summary.</p>
         <p class="mt-8 text-slate-400">Contact: Tourmaker · Jo Hyeok 010-4249-4026 · CEO Lee Jaemyeong 010-9443-7881 · <a href="https://tourmaker.kr" target="_blank" rel="noopener" class="text-[#7dd3fc] underline">tourmaker.kr</a></p>
     </div>
 </section>
@@ -774,8 +794,9 @@
     </div>
 </div>
 
-<!-- 인쇄용 제안서(요약) · 투어메이커 표준 일정표양식 (A4 2페이지) -->
+<!-- 인쇄용 제안서(요약) · 투어메이커 표준 일정표양식 (A4 2페이지 · KO/EN) -->
 <div id="print-area">
+<div class="print-edition print-edition-ko">
     <div class="page-container page-break">
         <div class="header">
             <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커 로고"></div>
@@ -908,6 +929,140 @@
     </div>
 </div>
 
+<div class="print-edition print-edition-en">
+    <div class="page-container page-break">
+        <div class="header">
+            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="Tourmaker logo"></div>
+            <div class="doc-info">Doc No. TM-270720-EC-EN · 1/2</div>
+        </div>
+        <div class="title-section">
+            <h1>[Taebaek City Education Office] Local Elementary Day-Camp English Immersion — Proposal Summary</h1>
+        </div>
+        <div class="overview-slim">
+            <div><span class="label">Format</span> 3-day day camp · no overnight stay</div>
+            <div><span class="label">Who</span> Local grades 4–6 · small native classes</div>
+            <div><span class="label">Venue</span> Local gym / scholarship / family center, etc.</div>
+        </div>
+        <table>
+            <thead><tr><th class="col-item">Item</th><th class="col-body">Summary</th></tr></thead>
+            <tbody>
+                <tr><td class="col-item">Working title</td><td class="col-body"><span class="highlight">Taebaek Kids English Immersion Camp</span> — Speak in Taebaek</td></tr>
+                <tr><td class="col-item">Background</td><td class="col-body"><ul class="desc-list"><li>Education Office request: serve <span class="highlight">local Taebaek students</span>, not an inbound tourism-style camp</li><li>Day camp reduces lodging, night staffing, safety risk and operating cost</li><li>Captures demand that would otherwise leave for camps outside the city</li></ul></td></tr>
+                <tr><td class="col-item">Goals</td><td class="col-body"><ul class="desc-list"><li>Build <span class="highlight">speaking confidence and communication</span> for local elementary students</li><li>Pre-/post-speaking checks and a clear results report for the city</li><li>Pilot → holiday series → middle-school / inbound expansion roadmap</li></ul></td></tr>
+                <tr><td class="col-item">Operations</td><td class="col-body"><ul class="desc-list"><li>Taebaek elementary grades 4–6; younger students after a simple English check</li><li><span class="highlight">3-day day camp</span> · approx. 09:00 arrival – 16:30 dismissal · small native-teacher classes</li><li>Summer weekday block (e.g. Tue–Thu); winter cohort also possible after school/venue talks</li></ul></td></tr>
+                <tr><td class="col-item">Program</td><td class="col-body"><ul class="desc-list"><li><span class="highlight">Real-life English booths</span> — airport, restaurant, pharmacy, hotel · Writing Wall · Camera Studio</li><li><span class="highlight">My Taebaek</span> — hometown project (mining heritage, mountains, food) with short talks &amp; pamphlets</li><li><span class="highlight">Mini-Olympics</span> — team English games · final <em>Global Ambassador</em> presentation</li><li>Wellness/trekking modules are left out of this pilot so budget stays on speaking</li></ul></td></tr>
+                <tr><td class="col-item">Delivery team</td><td class="col-body"><ul class="desc-list"><li>Tourmaker + QB Global — Office of Education English-camp SOP</li><li>Local track record including <span class="highlight">Tongri Elementary Philippines language program</span></li><li>Program Director <span class="highlight">Andrew Regan</span> — curriculum review, feedback, closing ceremony</li></ul></td></tr>
+                <tr><td class="col-item">Venue · safety</td><td class="col-body"><ul class="desc-list"><li>Candidates: school gym · Hwangji Youth Scholarship Center · Taebaek Family Center · Youth Training Center</li><li>Attendance &amp; hand-over · accident/liability insurance · staff background checks · no overnight stay</li></ul></td></tr>
+                <tr><td class="col-item">Funding (draft)</td><td class="col-body"><ul class="desc-list"><li>City education support; family co-pay minimized or none (to be confirmed)</li><li>Day format cuts lodging, night staff and long-distance coaches → more budget for teaching quality</li><li><span class="highlight">Itemized quote after dates, venue and lunch plan are agreed</span></li></ul></td></tr>
+                <tr><td class="col-item">Impact</td><td class="col-body"><ul class="desc-list"><li>Speaking checks · student/parent/school feedback · presentation &amp; pamphlet archive</li><li>Results report · settlement report · promo content for the Education Office</li></ul></td></tr>
+                <tr><td class="col-item">Next steps</td><td class="col-body"><span style="white-space:nowrap">Consult &amp; budget line</span> → <span style="white-space:nowrap">Recruit &amp; prepare</span> → <span style="white-space:nowrap">Run day-camp pilot</span> → <span style="white-space:nowrap">Holiday series &amp; scale</span></td></tr>
+            </tbody>
+        </table>
+        <div class="remarks">※ Draft for discussion. Itemized costs will be submitted once dates, venue and operating conditions are set.</div>
+        <div class="footer-box">
+            <span class="brand-link">[System Powered by TOURMAKER]</span>
+            <div class="manager-info"><div class="names">Contacts: Lee Jaemyeong 010-9443-7881 · Jo Hyeok 010-4249-4026</div></div>
+        </div>
+    </div>
+    <div class="page-container">
+        <div class="header">
+            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="Tourmaker logo"></div>
+            <div class="doc-info">Doc No. TM-270720-EC-EN · 2/2</div>
+        </div>
+        <div class="title-section">
+            <h1>[Taebaek City Education Office] 3-Day Day-Camp English Immersion — Sample Schedule</h1>
+        </div>
+        <div class="overview-slim">
+            <div><span class="label">Hours</span> Daily 09:00 – 16:30 (draft)</div>
+            <div><span class="label">Lunch</span> Packed lunch or group meal on site</div>
+            <div><span class="label">Lodging</span> None · home each evening</div>
+        </div>
+        <table>
+            <thead><tr><th class="col-date">Day</th><th class="col-desc">Program detail</th><th class="col-meal">Meals</th></tr></thead>
+            <tbody>
+                <tr class="day-divider">
+                    <td class="col-date"><strong>Day 1</strong><br>Hello,<br>Taebaek!</td>
+                    <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">09:00</span> Arrival · attendance · ice-breaker · safety &amp; camp rules</div>
+                        <div class="time-flow"><span class="time-tag">09:40</span> Speaking level check · class grouping · <span class="highlight">English Passport</span></div>
+                        <div class="time-flow"><span class="time-tag">10:30</span> Native class “Who am I?” — self / school / Taebaek phrases</div>
+                        <ul class="desc-list">
+                            <li>After lunch: <span class="highlight">booth intro</span> (airport · hotel)</li>
+                            <li><span class="highlight">Mini-Olympics opening</span> — team building · English games</li>
+                            <li>English Diary · dismiss 16:30</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-house"></i> <strong>No lodging · home each day (day camp)</strong></div>
+                    </td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>B:</strong><div class="meal-menu">Home</div></div>
+                            <div class="meal-simple"><strong>L:</strong><div class="meal-menu">Packed<span class="meal-sub">or group meal</span></div></div>
+                            <div class="meal-simple"><strong>D:</strong><div class="meal-menu">Home</div></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="day-divider">
+                    <td class="col-date"><strong>Day 2</strong><br>Real-life<br>English</td>
+                    <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">09:00</span> Arrival · warm-up · review quiz</div>
+                        <div class="time-flow"><span class="time-tag">09:40</span> <span class="highlight">Booth rotation</span> — restaurant · pharmacy · Writing Wall · Camera Studio</div>
+                        <ul class="desc-list">
+                            <li>PM <span class="highlight">My Taebaek Project</span> — topic · roles · interview practice</li>
+                            <li>Mini-Olympics round · mid-project check</li>
+                            <li>Dismiss 16:30</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-house"></i> <strong>No lodging · home each day (day camp)</strong></div>
+                    </td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>B:</strong><div class="meal-menu">Home</div></div>
+                            <div class="meal-simple"><strong>L:</strong><div class="meal-menu">Packed<span class="meal-sub">or group meal</span></div></div>
+                            <div class="meal-simple"><strong>D:</strong><div class="meal-menu">Home</div></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="day-divider">
+                    <td class="col-date"><strong>Day 3</strong><br>Global<br>Ambassador</td>
+                    <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">09:00</span> Arrival · presentation rehearsal</div>
+                        <div class="time-flow"><span class="time-tag">10:00</span> Project wrap — quiz · short pamphlet · post speaking check</div>
+                        <ul class="desc-list">
+                            <li>After lunch: <span class="highlight">“Global Ambassador” final talks</span> · native feedback (parents/schools welcome)</li>
+                            <li>Closing — certificates · Mini-Olympics scores · group photo</li>
+                            <li>Pack-up · dismiss 16:00–16:30</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-house"></i> <strong>No lodging · camp ends · home</strong></div>
+                    </td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>B:</strong><div class="meal-menu">Home</div></div>
+                            <div class="meal-simple"><strong>L:</strong><div class="meal-menu">Packed<span class="meal-sub">or group meal</span></div></div>
+                            <div class="meal-simple"><strong>D:</strong><div class="meal-menu">Home</div></div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="remarks">※ Draft schedule — may shift with school calendar, venue and lunch arrangements.<br>※ Education camp proposal; one venue will be chosen with the city / district education office.</div>
+        <div class="print-qr-panel">
+            <img src="assets/images/guidebook-qr.png" alt="Proposal QR code" width="88" height="88">
+            <div>
+                <h3>Digital proposal QR</h3>
+                <p>Scan to open the full web proposal (smart guidebook).</p>
+                <p class="print-qr-url">https://indadady.github.io/EC_taebaek/</p>
+            </div>
+        </div>
+        <div class="footer-box">
+            <span class="brand-link">[System Powered by TOURMAKER]</span>
+            <div class="manager-info"><div class="names">Contacts: Lee Jaemyeong 010-9443-7881 · Jo Hyeok 010-4249-4026</div></div>
+        </div>
+    </div>
+</div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const TM_CLIENT_NAME = '태백시 교육과';
@@ -1026,17 +1181,46 @@ window.openTab = function(evt, id) {
     }
 };
 
-window.handlePrint = function() {
+let printLang = 'ko';
+const PRINT_FILENAME_KO = '270720_태백_제안서요약';
+const PRINT_FILENAME_EN = '270720_Taebaek_ProposalSummary_EN';
+const PAGE_TITLE = document.title;
+
+window.setPrintLang = function(lang) {
+    printLang = (lang === 'en') ? 'en' : 'ko';
+    document.body.classList.toggle('print-en', printLang === 'en');
+    const koBtn = document.getElementById('print-lang-ko');
+    const enBtn = document.getElementById('print-lang-en');
+    if (koBtn && enBtn) {
+        const on = ['bg-[#004098]', 'text-white'];
+        const off = ['bg-white', 'text-slate-600'];
+        [koBtn, enBtn].forEach(btn => { btn.classList.remove(...on, ...off); });
+        if (printLang === 'en') {
+            enBtn.classList.add(...on);
+            koBtn.classList.add(...off);
+        } else {
+            koBtn.classList.add(...on);
+            enBtn.classList.add(...off);
+        }
+    }
+    const label = document.getElementById('btn-print-summary-label');
+    if (label) label.textContent = printLang === 'en' ? 'Print English Summary' : '제안서(요약) 인쇄하기';
+};
+
+window.handlePrint = function(lang) {
     const ua = navigator.userAgent || '';
     if (/KAKAOTALK|NAVER|Line|Instagram|FBAN|FBAV/i.test(ua)) {
-        alert('이 앱에서는 인쇄가 어려워요.\n다른 브라우저나 PC에서 열어 주세요.');
+        alert(printLang === 'en' || lang === 'en'
+            ? 'Printing is limited in this app.\nPlease open in another browser or on a PC.'
+            : '이 앱에서는 인쇄가 어려워요.\n다른 브라우저나 PC에서 열어 주세요.');
         return;
     }
+    if (lang === 'en' || lang === 'ko') setPrintLang(lang);
     window.print();
 };
-const PRINT_FILENAME = '270720_태백_제안서요약';
-const PAGE_TITLE = document.title;
-window.addEventListener('beforeprint', () => { document.title = PRINT_FILENAME; });
+window.addEventListener('beforeprint', () => {
+    document.title = printLang === 'en' ? PRINT_FILENAME_EN : PRINT_FILENAME_KO;
+});
 window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
 
 window.shareLink = async function() {
