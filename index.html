@@ -60,6 +60,27 @@
         .leaflet-control-zoom { display: none !important; }
         .map-zoom-btns { position: absolute; left: 12px; bottom: 14px; z-index: 450; display: flex; flex-direction: column; gap: 6px; }
         .map-zoom-btns button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.96); color: #0f172a; font-size: 18px; font-weight: 800; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
+        /* 모바일: 가로 스크롤 없이 한 열로 읽히게 */
+        .summary-sheet { border: 1px solid #e2e8f0; border-radius: 1rem; overflow: hidden; background: #fff; }
+        .summary-row { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid #f1f5f9; }
+        .summary-row:last-child { border-bottom: 0; }
+        .summary-row dt { background: #f8fafc; color: #004098; font-weight: 700; font-size: 0.8125rem; padding: 0.7rem 1rem 0.25rem; }
+        .summary-row dd { padding: 0.25rem 1rem 0.85rem; font-size: 0.9375rem; color: #334155; line-height: 1.55; }
+        @media (min-width: 640px) {
+            .summary-row { grid-template-columns: 9.5rem 1fr; align-items: stretch; }
+            .summary-row dt { padding: 0.9rem 1rem; display: flex; align-items: center; border-right: 1px solid #f1f5f9; font-size: 0.875rem; }
+            .summary-row dd { padding: 0.9rem 1rem; font-size: 1rem; display: flex; align-items: center; }
+        }
+        .sched-row { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0.75rem; align-items: start; }
+        @media (max-width: 639px) {
+            section { padding-top: 2.75rem !important; padding-bottom: 2.75rem !important; }
+            #home { min-height: auto; padding-top: 5.5rem; padding-bottom: 3.5rem; }
+            #map { height: 300px; }
+            .map-pin-dot { width: 28px; height: 28px; font-size: 13px; }
+            .map-pin-label { font-size: 9px; max-width: 104px; }
+            .map-zoom-btns button { width: 36px; height: 36px; font-size: 16px; }
+            #english-summary .space-y-4 > p { font-size: 0.95rem; }
+        }
         @media screen { #print-area { display: none !important; } }
         /* 투어메이커 표준 일정표양식 인쇄 품질 */
         @media print {
@@ -222,7 +243,7 @@
             <p>본 제안은 <strong>태백시 교육 지원 사업</strong>으로, <strong>태백 관내 초등학생</strong>에게 <strong>3일 통학형 원어민 영어몰입캠프</strong>를 제공하는 파일럿 프로그램입니다.</p>
             <p>목표는 하나입니다. <strong>관내 학생의 영어 말하기 자신감을 실제로 끌어올리는 것</strong>. 사전·사후 말하기 체크로 변화를 측정하고, 1기 레퍼런스를 쌓은 뒤 정기화·확대합니다.</p>
             <p>태백시 교육과 협의에서 확인한 방향은 분명했습니다. 외부 학생을 태백으로 모객하는 캠프는 <strong>중장기 확장 과제</strong>로 두고, 지금은 <strong>이 지역에서 자라는 학생이 직접 혜택을 받는 프로그램</strong>이 필요합니다.</p>
-            <p>운영은 <strong>숙박 없는 통학형</strong>으로 설계했습니다. 매일 집에서 등원·귀가하여 안전 리스크와 운영비를 줄이고, <strong>통리초 필리핀 어학연수</strong> 등 태백 관내 운영 경험과 교육청 캠프 SOP를 바탕으로 <strong>실전 영어 부스 · My Taebaek 프로젝트 · 미니올림픽</strong>을 3일에 맞게 압축합니다.</p>
+            <p>운영은 <strong>숙박 없는 통학형</strong>으로 설계했습니다. 매일 집에서 등원·귀가하여 안전 리스크와 운영비를 줄이고, <strong>통리초 필리핀 어학연수</strong> 등 태백 관내 운영 경험과 교육청 캠프 표준운영절차(SOP)를 바탕으로 <strong>실전 영어 부스 · My Taebaek 프로젝트 · 미니올림픽</strong>을 3일에 맞게 압축합니다.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
             <div class="text-center p-5 bg-blue-50 rounded-2xl border border-blue-100">
@@ -242,24 +263,20 @@
             </div>
             <div class="text-center p-5 bg-orange-50 rounded-2xl border border-orange-100">
                 <p class="text-2xl font-black text-[#e85d26]">검증 모델</p>
-                <p class="text-sm font-bold mt-2">교육청 캠프 SOP</p>
-                <p class="text-xs text-slate-500 mt-1">투어메이커 · 큐비글로벌</p>
+                <p class="text-sm font-bold mt-2">교육청 캠프 표준운영절차</p>
+                <p class="text-xs text-slate-500 mt-1">SOP · 투어메이커 · 큐비글로벌</p>
             </div>
         </div>
-        <div class="mt-8 overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="w-full text-sm sm:text-base min-w-[560px]">
-                <tbody class="divide-y divide-slate-100">
-                    <tr><th class="bg-slate-50 p-3 text-left w-36 text-[#004098]">사업명 (가칭)</th><td class="p-3">태백 키즈 영어몰입캠프 — <em>Speak in Taebaek</em></td></tr>
-                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">대상</th><td class="p-3">태백 관내 초등 4~6학년 · 기수당 <strong>24~30명</strong> · 저학년은 간단 영어 체크 통과 시 참여 가능</td></tr>
-                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">운영 형태</th><td class="p-3"><strong>3일 통학형</strong> · 매일 09:00 등원 ~ 16:30 귀가 (안) · 숙박 없음</td></tr>
-                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">시기 (안)</th><td class="p-3">여름방학 주중 3일 (예: 화~목) · 학사일정·시설 협의 후 확정 · 겨울방학 추가 기수 가능</td></tr>
-                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">장소 (안)</th><td class="p-3">관내 초등 실내체육관 · 황지청소년장학센터 · 태백시가족센터 · 청소년수련관 등</td></tr>
-                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">운영 규모 (안)</th><td class="p-3">3개 분반(반당 8~10명) · 원어민 중심 몰입</td></tr>
-                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">재원 (안)</th><td class="p-3">태백시 교육 지원 사업비 · 참가 가정 자부담 최소화(또는 없음) 방향 · <strong>세부 금액은 일정·장소 확정 후 산출</strong></td></tr>
-                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">수행</th><td class="p-3">㈜투어메이커 (주관·총괄) · 큐비글로벌 (영어캠프 SOP·원어민) · Andrew Regan (총괄 디렉터)</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <dl class="summary-sheet mt-8">
+            <div class="summary-row"><dt>사업명 (가칭)</dt><dd>태백 키즈 영어몰입캠프 — <em>Speak in Taebaek</em></dd></div>
+            <div class="summary-row"><dt>대상</dt><dd>태백 관내 초등 4~6학년 · 소규모 분반 · 저학년은 간단 영어 체크 통과 시 참여 가능</dd></div>
+            <div class="summary-row"><dt>운영 형태</dt><dd><strong>3일 통학형</strong> · 매일 09:00 등원 ~ 16:30 귀가 (안) · 숙박 없음</dd></div>
+            <div class="summary-row"><dt>시기 (안)</dt><dd>여름방학 주중 3일 (예: 화~목) · 학사일정·시설 협의 후 조정 · 겨울방학 추가 기수 가능</dd></div>
+            <div class="summary-row"><dt>장소 (안)</dt><dd>관내 초등 실내체육관 · 황지청소년장학센터 · 태백시가족센터 · 청소년수련관 등</dd></div>
+            <div class="summary-row"><dt>운영 규모 (안)</dt><dd>원어민 중심 소규모 분반 몰입</dd></div>
+            <div class="summary-row"><dt>재원 (안)</dt><dd>태백시 교육 지원 사업비 · 참가 가정 자부담 최소화(또는 없음) 방향 · <strong>세부 금액은 일정·장소 협의 후 산출</strong></dd></div>
+            <div class="summary-row"><dt>수행</dt><dd>㈜투어메이커 (주관·총괄) · 큐비글로벌 (영어캠프 표준운영·원어민) · Andrew Regan (총괄 디렉터)</dd></div>
+        </dl>
     </div>
 </section>
 
@@ -352,7 +369,7 @@
     <div class="max-w-5xl mx-auto px-4">
         <span class="text-[#004098] font-black text-xs tracking-widest">TRACK RECORD</span>
         <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">이미 검증한 운영 모델</h2>
-        <p class="text-slate-600 mb-8">태백 관내 학교와 함께한 실적, 교육청 위탁 영어캠프 SOP를 바탕으로 <strong>관내 통학형</strong>에 맞게 압축합니다.</p>
+        <p class="text-slate-600 mb-8">태백 관내 학교와 함께한 실적, 교육청 위탁 영어캠프 표준운영절차(SOP)를 바탕으로 <strong>관내 통학형</strong>에 맞게 압축합니다.</p>
         <div class="mb-5 rounded-2xl border-2 border-[#004098]/20 bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-center gap-2 mb-2">
                 <span class="bg-[#004098] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">태백 관내 실적</span>
@@ -382,7 +399,7 @@
                 <p class="text-sm text-slate-600 mt-2">팀 대항 영어 게임 · 누적 점수판 · 초등 몰입 유지</p>
             </div>
         </div>
-        <p class="mt-6 text-sm text-slate-600 bg-blue-50 border border-blue-100 rounded-2xl p-5"><strong class="text-[#004098]">핵심:</strong> 태백 학교 현장 경험 + 교육청 캠프 SOP가 이미 있어 준비 기간이 짧습니다. 이번 안은 숙박·웰니스 모듈을 빼고 <strong>영어몰입</strong>에 집중한 약식 파일럿입니다.</p>
+        <p class="mt-6 text-sm text-slate-600 bg-blue-50 border border-blue-100 rounded-2xl p-5"><strong class="text-[#004098]">핵심:</strong> 태백 학교 현장 경험 + 교육청 캠프 표준운영절차(SOP)가 이미 있어 준비 기간이 짧습니다. 이번 안은 숙박·웰니스 모듈을 빼고 <strong>영어몰입</strong>에 집중한 약식 파일럿입니다.</p>
     </div>
 </section>
 
@@ -457,13 +474,13 @@
                     <span class="bg-[#004098] text-white text-xs font-bold px-3 py-1 rounded-full">DAY 1 · Hello, Taebaek!</span>
                 </div>
                 <div class="space-y-4">
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">09:00</span><div><p class="font-bold">등원 · 출석 · 아이스브레이킹 · 안전·캠프 규칙</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">09:40</span><div><p class="font-bold">말하기 레벨 체크 · 3개 분반 편성 · English Passport</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">10:30</span><div><p class="font-bold">원어민 수업 「Who am I?」</p><p class="text-sm text-slate-500">자기소개·우리 학교·태백 소개 핵심 표현</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">12:00</span><div><p class="font-bold">중식</p><p class="text-sm text-slate-500">도시락 또는 시설 단체식 (협의)</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">13:00</span><div><p class="font-bold">실전 영어 부스 입문 (공항·호텔)</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#e85d26] text-sm">14:30</span><div><p class="font-bold">Mini-Olympics 개막 — 팀 빌딩</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-slate-500 text-sm">16:00</span><div><p class="font-bold">English Diary · 16:30 귀가</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">09:00</span><div><p class="font-bold">등원 · 출석 · 아이스브레이킹 · 안전·캠프 규칙</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">09:40</span><div><p class="font-bold">말하기 레벨 체크 · 분반 편성 · English Passport</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">10:30</span><div><p class="font-bold">원어민 수업 「Who am I?」</p><p class="text-sm text-slate-500">자기소개·우리 학교·태백 소개 핵심 표현</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">12:00</span><div><p class="font-bold">중식</p><p class="text-sm text-slate-500">도시락 또는 시설 단체식 (협의)</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">13:00</span><div><p class="font-bold">실전 영어 부스 입문 (공항·호텔)</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#e85d26] text-sm">14:30</span><div><p class="font-bold">Mini-Olympics 개막 — 팀 빌딩</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-slate-500 text-sm">16:00</span><div><p class="font-bold">English Diary · 16:30 귀가</p></div></div>
                 </div>
             </div>
             <div id="day2" class="tab-content hidden p-5 sm:p-8">
@@ -471,12 +488,12 @@
                     <span class="bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-full">DAY 2 · Real-life English</span>
                 </div>
                 <div class="space-y-4">
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">09:00</span><div><p class="font-bold">등원 · Warm-up · 전날 표현 복습 퀴즈</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">09:40</span><div><p class="font-bold">부스 순환 — 식당·약국·Writing Wall·Camera Studio</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">12:00</span><div><p class="font-bold">중식</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">13:00</span><div><p class="font-bold">My Taebaek Project — 주제·역할·인터뷰 연습</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#e85d26] text-sm">14:40</span><div><p class="font-bold">Mini-Olympics 라운드</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-slate-500 text-sm">16:00</span><div><p class="font-bold">프로젝트 중간 점검 · 16:30 귀가</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">09:00</span><div><p class="font-bold">등원 · Warm-up · 전날 표현 복습 퀴즈</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">09:40</span><div><p class="font-bold">부스 순환 — 식당·약국·Writing Wall·Camera Studio</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">12:00</span><div><p class="font-bold">중식</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">13:00</span><div><p class="font-bold">My Taebaek Project — 주제·역할·인터뷰 연습</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#e85d26] text-sm">14:40</span><div><p class="font-bold">Mini-Olympics 라운드</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-slate-500 text-sm">16:00</span><div><p class="font-bold">프로젝트 중간 점검 · 16:30 귀가</p></div></div>
                 </div>
             </div>
             <div id="day3" class="tab-content hidden p-5 sm:p-8">
@@ -484,13 +501,13 @@
                     <span class="bg-[#e85d26] text-white text-xs font-bold px-3 py-1 rounded-full">DAY 3 · Global Ambassador</span>
                 </div>
                 <div class="space-y-4">
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">09:00</span><div><p class="font-bold">등원 · 발표 리허설</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">10:00</span><div><p class="font-bold">프로젝트 마무리 — 퀴즈·짧은 팜플렛</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">11:20</span><div><p class="font-bold">사후 말하기 체크</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">12:00</span><div><p class="font-bold">중식</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#e85d26] text-sm">13:00</span><div><p class="font-bold">「Global Ambassador」 최종 발표 · 원어민 피드백</p><p class="text-sm text-slate-500">학부모·학교 초청 가능</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">14:40</span><div><p class="font-bold">수료식 — 수료증 · 점수 공개 · 단체 사진</p></div></div>
-                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-slate-500 text-sm">15:40</span><div><p class="font-bold">정리 · 16:00~16:30 귀가</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">09:00</span><div><p class="font-bold">등원 · 발표 리허설</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">10:00</span><div><p class="font-bold">프로젝트 마무리 — 퀴즈·짧은 팜플렛</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">11:20</span><div><p class="font-bold">사후 말하기 체크</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">12:00</span><div><p class="font-bold">중식</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#e85d26] text-sm">13:00</span><div><p class="font-bold">「Global Ambassador」 최종 발표 · 원어민 피드백</p><p class="text-sm text-slate-500">학부모·학교 초청 가능</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-[#004098] text-sm">14:40</span><div><p class="font-bold">수료식 — 수료증 · 점수 공개 · 단체 사진</p></div></div>
+                    <div class="sched-row"><span class="font-bold text-slate-500 text-sm">15:40</span><div><p class="font-bold">정리 · 16:00~16:30 귀가</p></div></div>
                 </div>
             </div>
         </div>
@@ -560,7 +577,7 @@
                 </ul>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 p-6">
-                <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-shield-halved text-[#004098] mr-2"></i>안전 (주간 캠프 SOP)</h3>
+                <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-shield-halved text-[#004098] mr-2"></i>안전 (주간 캠프 표준운영)</h3>
                 <ul class="text-sm text-slate-600 space-y-2">
                     <li>· 출석·인계 철저 · 상해보험 · 주최자 배상책임보험</li>
                     <li>· 운영 인력 성범죄·아동학대 경력 조회</li>
@@ -637,7 +654,7 @@
         <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-8">추진 체계</h2>
         <div class="grid md:grid-cols-3 gap-4">
             <div class="rounded-2xl border border-slate-200 p-5"><p class="text-xs font-bold text-[#004098]">주관·총괄</p><p class="font-bold mt-1">㈜투어메이커</p><p class="text-sm text-slate-500 mt-1">기획 · 운영 · 정산 · 보고</p></div>
-            <div class="rounded-2xl border border-slate-200 p-5"><p class="text-xs font-bold text-[#004098]">영어캠프 SOP</p><p class="font-bold mt-1">큐비글로벌</p><p class="text-sm text-slate-500 mt-1">원어민 · 부스 · 커리큘럼</p></div>
+            <div class="rounded-2xl border border-slate-200 p-5"><p class="text-xs font-bold text-[#004098]">영어캠프 표준운영(SOP)</p><p class="font-bold mt-1">큐비글로벌</p><p class="text-sm text-slate-500 mt-1">원어민 · 부스 · 커리큘럼</p></div>
             <div class="rounded-2xl border border-slate-200 p-5"><p class="text-xs font-bold text-[#004098]">총괄 디렉터</p><p class="font-bold mt-1">Andrew Regan (앤디)</p><p class="text-sm text-slate-500 mt-1">감수 · 피드백 · 수료식</p><p class="text-sm font-bold text-[#004098] mt-2"><a href="tel:01044015007" class="hover:underline">010-4401-5007</a></p></div>
         </div>
         <div class="mt-6 rounded-2xl bg-slate-50 border border-slate-200 p-5 text-sm text-slate-600">
@@ -656,7 +673,7 @@
         <h2 class="text-3xl sm:text-4xl font-black mb-6 leading-tight">Speak in Taebaek</h2>
         <p class="text-lg text-sky-200 font-bold mb-6">A daytime immersive English camp for Taebaek elementary students</p>
         <div class="space-y-4 text-slate-100 text-base sm:text-lg leading-relaxed">
-            <p><strong class="text-white">What:</strong> A <strong>3-day day camp</strong> (no overnight stay) for <strong>Taebaek elementary students in grades 4–6</strong>, with younger students welcome after a simple English check. About <strong>24–30 students</strong> per cohort in three small native-teacher classes. Students commute from home each day (approx. 09:00–16:30).</p>
+            <p><strong class="text-white">What:</strong> A <strong>3-day day camp</strong> (no overnight stay) for <strong>Taebaek elementary students in grades 4–6</strong>, with younger students welcome after a simple English check. Small native-teacher classes. Students commute from home each day (approx. 09:00–16:30).</p>
             <p><strong class="text-white">Why:</strong> After meeting with the Education Office, we shifted from an inbound “bring outside students to Taebaek” idea to a pilot that serves <em>local</em> children first. Families who would otherwise send children to camps elsewhere can join a quality immersion program near home — safer, lower cost, and easier to approve as a city education project. Inbound tourism-style camps remain a later expansion stage.</p>
             <p><strong class="text-white">Local track record:</strong> Tourmaker already operated a <strong>Philippines language-training program for Tongri Elementary School in Taebaek</strong>, working directly with a local school community on preparation, safety and on-site delivery.</p>
             <p><strong class="text-white">How:</strong> Three English-immersion pillars only — <strong>real-life English booths</strong> (airport, restaurant, pharmacy, hotel), a <strong>My Taebaek</strong> hometown project, and team <strong>Mini-Olympics</strong>, ending with a <em>Global Ambassador</em> presentation. Built on the 2026 Office of Education English camps run by <strong>Tourmaker</strong> and <strong>QB Global</strong>, directed by <strong>Andrew Regan</strong>. Wellness/trekking modules are intentionally left out of this pilot so budget stays on speaking practice.</p>
@@ -708,7 +725,7 @@
                 <ul class="text-sm text-slate-600 space-y-2">
                     <li>☐ 희망 방학·주중 3일 후보</li>
                     <li>☐ 장소 후보 1~2곳 내부 협의</li>
-                    <li>☐ 기수 인원(24~30명) 범위</li>
+                    <li>☐ 기수 인원·분반 규모</li>
                     <li>☐ 자부담 원칙(최소화 / 없음)</li>
                     <li>☐ 확정 후 → 세부 산출내역서 요청</li>
                 </ul>
@@ -810,7 +827,7 @@
                 <tr><td class="col-item">사업 목표</td><td class="col-body"><ul class="desc-list"><li>관내 초등학생의 <span class="highlight">영어 말하기 자신감·의사소통</span> 향상</li><li>사전·사후 말하기 체크로 성장 측정 · 결과 보고로 확대 판단</li><li>방학 통학형 파일럿 → 정례화 → 중등·외부 모객형 확장 로드맵</li></ul></td></tr>
                 <tr><td class="col-item">운영 개요</td><td class="col-body"><ul class="desc-list"><li>대상: 태백 관내 초등 4~6학년 · 저학년은 간단 영어 체크 후 참여 가능</li><li>방식: <span class="highlight">3일 통학형</span> · 매일 09:00 등원 ~ 16:30 귀가 (안) · 원어민 소규모 분반</li><li>시기: 여름방학 주중 3일 (예: 화~목) · 학사일정·시설 협의 후 조정 · 겨울방학 추가 기수 가능</li></ul></td></tr>
                 <tr><td class="col-item">프로그램 구성</td><td class="col-body"><ul class="desc-list"><li><span class="highlight">실전 영어 부스</span> — 공항·레스토랑·약국·호텔 · Writing Wall · Camera Studio</li><li><span class="highlight">My Taebaek</span> — 태백·탄광·산·먹거리를 영어로 소개하는 발표·팜플렛</li><li><span class="highlight">Mini-Olympics</span> — 팀 대항 영어 게임 · 최종 「Global Ambassador」 발표</li><li>이번 파일럿은 웰니스·트래킹 모듈을 제외하고 영어 말하기에 집중</li></ul></td></tr>
-                <tr><td class="col-item">운영 역량</td><td class="col-body"><ul class="desc-list"><li>㈜투어메이커 · 큐비글로벌: 교육청 위탁 영어캠프 SOP 기반 운영</li><li><span class="highlight">통리초 필리핀 어학연수</span> 등 태백 관내 운영 실적</li><li>총괄 디렉터 Andrew Regan (앤디) 010-4401-5007 — 커리큘럼 감수 · 발표 피드백 · 수료식</li></ul></td></tr>
+                <tr><td class="col-item">운영 역량</td><td class="col-body"><ul class="desc-list"><li>㈜투어메이커 · 큐비글로벌: 교육청 위탁 영어캠프 표준운영절차(SOP) 기반 운영</li><li><span class="highlight">통리초 필리핀 어학연수</span> 등 태백 관내 운영 실적</li><li>총괄 디렉터 Andrew Regan (앤디) 010-4401-5007 — 커리큘럼 감수 · 발표 피드백 · 수료식</li></ul></td></tr>
                 <tr><td class="col-item">장소 · 안전</td><td class="col-body"><ul class="desc-list"><li>후보: 관내 초등 실내체육관 · 황지청소년장학센터 · 태백시가족센터 · 청소년수련관 등</li><li>출석·인계 · 상해·배상책임보험 · 운영 인력 경력 조회 · 야간 숙박 없음</li></ul></td></tr>
                 <tr><td class="col-item">재원 구조 (안)</td><td class="col-body"><ul class="desc-list"><li>태백시 교육 지원 사업비 · 참가 가정 자부담 최소화(또는 없음) 방향</li><li>통학형으로 숙박·야간 인력·장거리 전세 부담 축소 → 프로그램 품질에 집중</li><li><span class="highlight">세부 산출내역은 시기·장소·중식 조건 협의 후 제출</span></li></ul></td></tr>
                 <tr><td class="col-item">성과 관리</td><td class="col-body"><ul class="desc-list"><li>말하기 체크 · 학생·학부모·학교 만족도 · 발표 영상·팜플렛 아카이브</li><li>결과 보고서 · 정산 보고서 · 홍보 콘텐츠 제출</li></ul></td></tr>
