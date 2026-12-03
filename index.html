@@ -51,12 +51,12 @@
         .tm-ip-fingerprint { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; pointer-events: none; }
         .tab-btn { background: #fff; color: #475569; border-color: #e2e8f0; }
         .tab-btn.active { background: #004098; color: #fff; border-color: #004098; }
-        #map { height: 420px; width: 100%; border-radius: 1rem; z-index: 10; }
+        #map { height: 420px; width: 100%; border-radius: 1rem; z-index: 10; background: #e2e8f0; }
         @media (min-width: 768px) { #map { height: 520px; } }
-        .custom-icon { background: transparent; border: none; }
-        .map-pin-wrap { display: flex; flex-direction: column; align-items: center; }
-        .map-pin-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; border: 2px solid rgba(255,255,255,.95); box-shadow: 0 8px 16px rgba(15,23,42,.18); }
-        .map-pin-label { margin-top: 3px; background: rgba(255,255,255,.96); color: #0f172a; font-size: 10px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(15,23,42,.12); }
+        .custom-icon { background: transparent !important; border: none !important; }
+        .map-pin-wrap { display: flex; flex-direction: column; align-items: center; pointer-events: none; transform: translateZ(0); }
+        .map-pin-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; border: 2px solid rgba(255,255,255,.95); box-shadow: 0 8px 16px rgba(15,23,42,.18); flex-shrink: 0; }
+        .map-pin-label { margin-top: 3px; background: rgba(255,255,255,.96); color: #0f172a; font-size: 10px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(15,23,42,.12); max-width: 148px; overflow: hidden; text-overflow: ellipsis; }
         .leaflet-control-zoom { display: none !important; }
         .map-zoom-btns { position: absolute; left: 12px; bottom: 14px; z-index: 450; display: flex; flex-direction: column; gap: 6px; }
         .map-zoom-btns button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.96); color: #0f172a; font-size: 18px; font-weight: 800; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
@@ -1020,11 +1020,16 @@ const spots = {
     hwangji: { c: [37.16452, 128.99087], t: '황지초 체육관(예시)', addr: '황지로 63', i: '🏀', col: '#e85d26', group: 'downtown' },
     youth: { c: [37.12229, 128.95412], t: '태백시청소년수련관', addr: '천제단길 148', i: '🏟', col: '#7c3aed', group: 'sodo' }
 };
+const MAP_MIN_ZOOM = 11;
+const MAP_MAX_ZOOM = 18;
 function pinIcon(spot) {
     return L.divIcon({
         className: 'custom-icon',
         html: `<div class="map-pin-wrap"><div class="map-pin-dot" style="background:${spot.col};">${spot.i}</div><span class="map-pin-label">${spot.t}</span></div>`,
-        iconSize: [140, 52], iconAnchor: [70, 16]
+        iconSize: [150, 56],
+        iconAnchor: [75, 16],
+        popupAnchor: [0, -18],
+        tooltipAnchor: [0, -12]
     });
 }
 function setMapBtn(view) {
@@ -1043,12 +1048,20 @@ function ensureMapReady() {
     if (!window.L) return false;
     const el = document.getElementById('map');
     if (!el) return false;
-    currentMap = L.map(el, { scrollWheelZoom: false, zoomControl: false }).setView([37.1635, 128.986], 15);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19, attribution: 'Tiles &copy; Esri'
+    // 태백 일대는 Esri World Street가 z14+에서 "Map data not yet available" 플레이스홀더만 반환 → OSM 사용
+    currentMap = L.map(el, {
+        scrollWheelZoom: false,
+        zoomControl: false,
+        minZoom: MAP_MIN_ZOOM,
+        maxZoom: MAP_MAX_ZOOM
+    }).setView([37.1635, 128.986], 15);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: MAP_MAX_ZOOM,
+        maxNativeZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(currentMap);
     Object.entries(spots).forEach(([key, spot]) => {
-        const marker = L.marker(spot.c, { icon: pinIcon(spot) }).addTo(currentMap)
+        const marker = L.marker(spot.c, { icon: pinIcon(spot), riseOnHover: true }).addTo(currentMap)
             .bindTooltip(`${spot.t}<br><span style="font-weight:500">${spot.addr}</span>`, { direction: 'top', offset: [0, -16], sticky: true });
         mapMarkers[key] = marker;
     });
@@ -1072,7 +1085,7 @@ window.filterMap = function(view) {
 window.focusSpot = function(key) {
     if (!spots[key] || !ensureMapReady()) return;
     filterMap(spots[key].group);
-    currentMap.setView(spots[key].c, 17, { animate: true });
+    currentMap.setView(spots[key].c, Math.min(17, MAP_MAX_ZOOM), { animate: true });
     mapMarkers[key]?.openTooltip();
     const box = document.getElementById('map-distance');
     if (box) {
@@ -1084,7 +1097,9 @@ window.focusSpot = function(key) {
 };
 window.mapZoom = function(delta) {
     if (!currentMap) return;
-    if (delta > 0) currentMap.zoomIn(); else currentMap.zoomOut();
+    const next = currentMap.getZoom() + (delta > 0 ? 1 : -1);
+    if (next < MAP_MIN_ZOOM || next > MAP_MAX_ZOOM) return;
+    currentMap.setZoom(next);
 };
 
 document.addEventListener('DOMContentLoaded', () => {
