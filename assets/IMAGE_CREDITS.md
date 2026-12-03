@@ -3,7 +3,8 @@
 | File | Source | Note |
 |------|--------|------|
 | `hero.jpg` | Wikimedia Commons — [Panoramic view of Taebaek City.jpg](https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taebaek_City.jpg) | 태백시 전경 히어로 |
-| `og-thumb.jpg` | `EnglishCamp_taebaek` 자산 (황지연못) | 카톡/SNS 썸네일 · hero와 별도 · `?v=20261203` 캐시 갱신 |
+| `og-thumb-plain.jpg` | Wikimedia / EnglishCamp_taebaek 계열 황지연못 원본 | 자막 합성용 원본 |
+| `og-thumb.jpg` | 황지연못 + 투어메이커 맞춤 자막 합성 (1200×630) | 카톡/SNS 썸네일 · KL 희망재단 제안서와 동일 톤 · `?v=20261203og` |
 | `venue.jpg` | Wikimedia Commons — [Taebaek City Hall.JPG](https://commons.wikimedia.org/wiki/File:Taebaek_City_Hall.JPG) | 장소·운영 섹션 |
 | `tourmaker-logo.png` | 투어메이커 공식 로고 | 헤더·푸터 |
 | `guidebook-qr.png` | 로컬 생성 (https://indadady.github.io/EC_taebaek/) | 인쇄용 제안서 QR |
