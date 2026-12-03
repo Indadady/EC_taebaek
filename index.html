@@ -61,6 +61,7 @@
         .map-zoom-btns { position: absolute; left: 12px; bottom: 14px; z-index: 450; display: flex; flex-direction: column; gap: 6px; }
         .map-zoom-btns button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.96); color: #0f172a; font-size: 18px; font-weight: 800; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
         @media screen { #print-area { display: none !important; } }
+        /* 투어메이커 표준 일정표양식 인쇄 품질 */
         @media print {
             @page { size: A4 portrait; margin: 12mm 10mm; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -69,33 +70,50 @@
             body > *:not(#print-area) { display: none !important; }
             #print-area, #print-area * { font-family: 'Noto Sans KR', sans-serif; box-sizing: border-box; }
             #print-area { display: block !important; width: 100%; color: #1e293b; }
-            #print-area .page-container { width: 100%; display: block; }
+            #print-area .page-container { width: 100%; display: block; margin: 0; padding: 0; box-shadow: none; min-height: auto; }
             #print-area .page-break { page-break-after: always; break-after: page; }
-            #print-area .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 10px; margin-bottom: 14px; }
-            #print-area .header .logo img { height: 40px; object-fit: contain; }
+            #print-area .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 12px; margin-bottom: 18px; }
+            #print-area .header .logo img { height: 42px; object-fit: contain; }
             #print-area .doc-info { text-align: right; font-size: 13px; color: #475569; }
-            #print-area .title-section { text-align: center; margin-bottom: 12px; }
-            #print-area .title-section h1 { font-size: 22px; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
-            #print-area .overview-slim { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; background: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px; padding: 9px 16px; margin-bottom: 12px; font-size: 13px; }
+            #print-area .title-section { text-align: center; margin-bottom: 14px; }
+            #print-area .title-section h1 { font-size: 22px; font-weight: 700; color: #0f172a; margin: 0 0 4px; letter-spacing: -0.5px; }
+            #print-area .overview-slim { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; background: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px; padding: 10px 18px; margin-bottom: 14px; font-size: 13.5px; }
             #print-area .overview-slim .label { font-weight: 700; color: #004098; margin-right: 6px; }
-            #print-area table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13px; border: 2px solid #1e293b; }
-            #print-area th, #print-area td { border: 1px solid #1e293b; padding: 8px 10px; vertical-align: top; }
-            #print-area th { background: #f8fafc !important; font-weight: 700; text-align: center; }
-            #print-area .col-item { width: 18%; text-align: center; font-weight: 700; background: #f8fafc !important; color: #004098; }
-            #print-area .col-body { width: 82%; }
+            #print-area table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13px; table-layout: fixed; border: 2px solid #1e293b; }
+            #print-area th, #print-area td { border: 1px solid #1e293b; padding: 10px 12px; vertical-align: top; word-break: keep-all; }
+            #print-area th { background: #f8fafc !important; color: #1e293b; font-weight: 700; text-align: center; font-size: 14px; padding: 10px; }
+            #print-area tr, #print-area td { page-break-inside: avoid; break-inside: avoid; }
+            #print-area .col-item { width: 17%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; color: #004098; }
+            #print-area .col-body { width: 83%; line-height: 1.45; }
             #print-area .col-date { width: 14%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; }
             #print-area .col-desc { width: 70%; }
             #print-area .col-meal { width: 16%; text-align: center; vertical-align: middle; }
-            #print-area .desc-list { list-style: none; margin: 0; padding-left: 5px; }
-            #print-area .desc-list li { position: relative; padding-left: 14px; margin-bottom: 2px; }
-            #print-area .desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: #004098; }
-            #print-area .highlight { font-weight: 700; color: #0f172a; }
+            #print-area .day-divider td { border-top: 2px solid #1e293b !important; }
+            #print-area .time-flow { margin-bottom: 4px; font-weight: 500; }
             #print-area .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; }
-            #print-area .remarks { font-size: 12px; color: #64748b; text-align: right; margin-bottom: 8px; }
-            #print-area .footer-box { margin-top: 8px; padding-top: 8px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #e2e8f0; }
+            #print-area .highlight { font-weight: 700; color: #0f172a; }
+            #print-area .desc-list { list-style: none; margin: 4px 0; padding-left: 5px; }
+            #print-area .desc-list li { position: relative; padding-left: 14px; margin-bottom: 3px; line-height: 1.5; }
+            #print-area .desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: #004098; }
+            #print-area .col-body .desc-list { margin: 0; }
+            #print-area .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 8px 0 6px; }
+            #print-area .hotel-info { font-size: 13.5px; color: #0f172a; }
+            #print-area .hotel-info i { color: #004098; margin-right: 6px; }
+            #print-area .meal-wrapper { display: flex; flex-direction: column; gap: 10px; justify-content: center; height: 100%; text-align: left; padding-left: 5px; }
+            #print-area .meal-simple { display: flex; align-items: flex-start; font-size: 13.5px; color: #1e293b; line-height: 1.4; }
+            #print-area .meal-simple strong { color: #004098; margin-right: 4px; width: 22px; flex-shrink: 0; }
+            #print-area .meal-menu { display: flex; flex-direction: column; }
+            #print-area .meal-sub { font-size: 12.5px; margin-top: 2px; color: #475569; }
+            #print-area .remarks { font-size: 12.5px; color: #64748b; text-align: right; font-weight: 500; margin-bottom: 10px; }
+            #print-area .print-qr-panel { display: flex; gap: 14px; align-items: center; border: 1px solid #94a3b8; border-radius: 6px; padding: 10px 14px; background: #f8fafc !important; margin-bottom: 10px; }
+            #print-area .print-qr-panel img { width: 88px; height: 88px; flex-shrink: 0; background: #fff; border: 1px solid #e2e8f0; }
+            #print-area .print-qr-panel h3 { font-size: 14px; font-weight: 700; color: #004098; margin: 0 0 4px; }
+            #print-area .print-qr-panel p { font-size: 12.5px; line-height: 1.45; color: #334155; margin: 0 0 2px; }
+            #print-area .print-qr-url { font-size: 12px; font-weight: 700; color: #0f172a; word-break: break-all; }
+            #print-area .footer-box { margin-top: 10px; padding-top: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; }
             #print-area .brand-link { font-size: 12px; color: #6c757d; text-decoration: none; }
             #print-area .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 15px; }
-            #print-area .manager-info .names { color: #0f172a; font-weight: 700; font-size: 14px; }
+            #print-area .manager-info .names { color: #0f172a; font-weight: 700; font-size: 15px; }
         }
     </style>
 </head>
@@ -756,32 +774,37 @@
     </div>
 </div>
 
-<!-- Print -->
+<!-- 인쇄용 제안서(요약) · 투어메이커 표준 일정표양식 (A4 2페이지) -->
 <div id="print-area">
     <div class="page-container page-break">
         <div class="header">
             <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커 로고"></div>
-            <div class="doc-info">문서번호: TM-EC-TAEBAEK · 1/2</div>
+            <div class="doc-info">문서번호: TM-270720-EC · 1/2</div>
         </div>
         <div class="title-section">
             <h1>[태백시 교육과] 관내 초등 통학형 영어몰입캠프 제안서(요약)</h1>
         </div>
         <div class="overview-slim">
             <div><span class="label">형태</span> 3일 통학형 Day Camp · 숙박 없음</div>
-            <div><span class="label">대상</span> 관내 초등 4~6학년 · 기수 24~30명</div>
+            <div><span class="label">대상</span> 관내 초등 4~6학년 · 소규모 분반</div>
             <div><span class="label">장소</span> 관내 체육관·장학센터·가족센터 등</div>
         </div>
         <table>
             <thead><tr><th class="col-item">구분</th><th class="col-body">주요 내용</th></tr></thead>
             <tbody>
-                <tr><td class="col-item">사업명</td><td class="col-body"><span class="highlight">태백 키즈 영어몰입캠프</span> — Speak in Taebaek</td></tr>
-                <tr><td class="col-item">제안 배경</td><td class="col-body"><ul class="desc-list"><li>교육과 미팅: 외부모객형이 아닌 <span class="highlight">관내 학생 전용</span> 프로그램 필요</li><li>통학형으로 안전·비용 리스크 축소 · 원정 캠프 수요를 태백에서 흡수</li></ul></td></tr>
-                <tr><td class="col-item">프로그램</td><td class="col-body"><ul class="desc-list"><li>실전 영어 부스 · My Taebaek 프로젝트 · Mini-Olympics</li><li>교육청 위탁 캠프 SOP 기반 · 웰니스 모듈 제외(영어몰입 집중)</li></ul></td></tr>
-                <tr><td class="col-item">재원</td><td class="col-body"><ul class="desc-list"><li>태백시 교육 지원 사업비 · 자부담 최소화(또는 없음) 방향</li><li><span class="highlight">세부 산출은 일정·장소 확정 후 제출</span></li></ul></td></tr>
-                <tr><td class="col-item">수행</td><td class="col-body">㈜투어메이커 · 큐비글로벌 · Andrew Regan</td></tr>
+                <tr><td class="col-item">사업명 (가칭)</td><td class="col-body"><span class="highlight">태백 키즈 영어몰입캠프</span> — Speak in Taebaek</td></tr>
+                <tr><td class="col-item">제안 배경</td><td class="col-body"><ul class="desc-list"><li>교육과 미팅: 외부 모객형이 아닌 <span class="highlight">관내 학생 전용</span> 영어 프로그램 필요</li><li>통학형으로 숙박·야간 인력 부담을 줄이고 안전·운영비를 가볍게</li><li>타 지역 원정 캠프 수요를 <span class="highlight">태백 안에서</span> 흡수</li></ul></td></tr>
+                <tr><td class="col-item">사업 목표</td><td class="col-body"><ul class="desc-list"><li>관내 초등학생의 <span class="highlight">영어 말하기 자신감·의사소통</span> 향상</li><li>사전·사후 말하기 체크로 성장 측정 · 결과 보고로 확대 판단</li><li>방학 통학형 파일럿 → 정례화 → 중등·외부 모객형 확장 로드맵</li></ul></td></tr>
+                <tr><td class="col-item">운영 개요</td><td class="col-body"><ul class="desc-list"><li>대상: 태백 관내 초등 4~6학년 · 저학년은 간단 영어 체크 후 참여 가능</li><li>방식: <span class="highlight">3일 통학형</span> · 매일 09:00 등원 ~ 16:30 귀가 (안) · 원어민 소규모 분반</li><li>시기: 여름방학 주중 3일 (예: 화~목) · 학사일정·시설 협의 후 조정 · 겨울방학 추가 기수 가능</li></ul></td></tr>
+                <tr><td class="col-item">프로그램 구성</td><td class="col-body"><ul class="desc-list"><li><span class="highlight">실전 영어 부스</span> — 공항·레스토랑·약국·호텔 · Writing Wall · Camera Studio</li><li><span class="highlight">My Taebaek</span> — 태백·탄광·산·먹거리를 영어로 소개하는 발표·팜플렛</li><li><span class="highlight">Mini-Olympics</span> — 팀 대항 영어 게임 · 최종 「Global Ambassador」 발표</li><li>이번 파일럿은 웰니스·트래킹 모듈을 제외하고 영어 말하기에 집중</li></ul></td></tr>
+                <tr><td class="col-item">운영 역량</td><td class="col-body"><ul class="desc-list"><li>㈜투어메이커 · 큐비글로벌: 교육청 위탁 영어캠프 SOP 기반 운영</li><li><span class="highlight">통리초 필리핀 어학연수</span> 등 태백 관내 운영 실적</li><li>총괄 디렉터 Andrew Regan — 커리큘럼 감수 · 발표 피드백 · 수료식</li></ul></td></tr>
+                <tr><td class="col-item">장소 · 안전</td><td class="col-body"><ul class="desc-list"><li>후보: 관내 초등 실내체육관 · 황지청소년장학센터 · 태백시가족센터 · 청소년수련관 등</li><li>출석·인계 · 상해·배상책임보험 · 운영 인력 경력 조회 · 야간 숙박 없음</li></ul></td></tr>
+                <tr><td class="col-item">재원 구조 (안)</td><td class="col-body"><ul class="desc-list"><li>태백시 교육 지원 사업비 · 참가 가정 자부담 최소화(또는 없음) 방향</li><li>통학형으로 숙박·야간 인력·장거리 전세 부담 축소 → 프로그램 품질에 집중</li><li><span class="highlight">세부 산출내역은 시기·장소·중식 조건 협의 후 제출</span></li></ul></td></tr>
+                <tr><td class="col-item">성과 관리</td><td class="col-body"><ul class="desc-list"><li>말하기 체크 · 학생·학부모·학교 만족도 · 발표 영상·팜플렛 아카이브</li><li>결과 보고서 · 정산 보고서 · 홍보 콘텐츠 제출</li></ul></td></tr>
+                <tr><td class="col-item">추진 일정</td><td class="col-body"><span style="white-space:nowrap">협의·사업 반영</span> → <span style="white-space:nowrap">모집·준비</span> → <span style="white-space:nowrap">통학형 1기 운영</span> → <span style="white-space:nowrap">방학 정례화·확대</span></td></tr>
             </tbody>
         </table>
-        <div class="remarks">※ 본 제안은 협의 단계의 안입니다. 세부 산출내역은 진행 확정 후 산출해 제출합니다.</div>
+        <div class="remarks">※ 본 제안은 협의 단계의 안입니다. 세부 산출내역은 시기·장소·운영 조건이 정해진 뒤 산출해 제출합니다.</div>
         <div class="footer-box">
             <span class="brand-link">[System Powered by TOURMAKER]</span>
             <div class="manager-info"><div class="names">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div></div>
@@ -790,44 +813,94 @@
     <div class="page-container">
         <div class="header">
             <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커 로고"></div>
-            <div class="doc-info">문서번호: TM-EC-TAEBAEK · 2/2</div>
+            <div class="doc-info">문서번호: TM-270720-EC · 2/2</div>
         </div>
-        <div class="title-section"><h1>[태백시 교육과] 통학형 영어몰입캠프 3일 일정표(안)</h1></div>
+        <div class="title-section">
+            <h1>[태백시 교육과] 통학형 영어몰입캠프 3일 일정표(안)</h1>
+        </div>
         <div class="overview-slim">
-            <div><span class="label">시간</span> 매일 09:00~16:30 (안)</div>
+            <div><span class="label">시간</span> 매일 09:00 ~ 16:30 (안)</div>
             <div><span class="label">중식</span> 도시락 또는 시설 단체식</div>
             <div><span class="label">숙박</span> 없음 · 매일 귀가</div>
         </div>
         <table>
-            <thead><tr><th class="col-date">일차</th><th class="col-desc">주요 일정</th><th class="col-meal">식사</th></tr></thead>
+            <thead><tr><th class="col-date">일자</th><th class="col-desc">상세 일정 및 프로그램 내용</th><th class="col-meal">식사</th></tr></thead>
             <tbody>
-                <tr>
-                    <td class="col-date">1일차</td>
+                <tr class="day-divider">
+                    <td class="col-date"><strong>1일차</strong><br>Hello,<br>Taebaek!</td>
                     <td class="col-desc">
-                        <div><span class="time-tag">오전</span>등원 · 레벨체크 · 분반 · Who am I?</div>
-                        <div><span class="time-tag">오후</span>부스 입문 · Mini-Olympics 개막 · 귀가</div>
+                        <div class="time-flow"><span class="time-tag">09:00</span> 등원 · 출석 · 아이스브레이킹 · 안전·캠프 규칙</div>
+                        <div class="time-flow"><span class="time-tag">09:40</span> 말하기 레벨 체크 · 분반 편성 · <span class="highlight">English Passport</span></div>
+                        <div class="time-flow"><span class="time-tag">10:30</span> 원어민 수업 「Who am I?」 — 자기소개·우리 학교·태백 표현</div>
+                        <ul class="desc-list">
+                            <li>중식 후 <span class="highlight">실전 영어 부스 입문</span> (공항·호텔)</li>
+                            <li><span class="highlight">Mini-Olympics 개막</span> — 팀 빌딩 · 영어 게임</li>
+                            <li>English Diary · 16:30 귀가</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-house"></i> <strong>숙박 없음 · 매일 귀가 (통학형)</strong></div>
                     </td>
-                    <td class="col-meal">중</td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">가정</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">도시락<span class="meal-sub">또는 단체식</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">가정</div></div>
+                        </div>
+                    </td>
                 </tr>
-                <tr>
-                    <td class="col-date">2일차</td>
+                <tr class="day-divider">
+                    <td class="col-date"><strong>2일차</strong><br>Real-life<br>English</td>
                     <td class="col-desc">
-                        <div><span class="time-tag">오전</span>부스 풀 순환</div>
-                        <div><span class="time-tag">오후</span>My Taebaek 프로젝트 · Olympics · 귀가</div>
+                        <div class="time-flow"><span class="time-tag">09:00</span> 등원 · Warm-up · 전날 표현 복습 퀴즈</div>
+                        <div class="time-flow"><span class="time-tag">09:40</span> <span class="highlight">부스 순환</span> — 식당·약국·Writing Wall·Camera Studio</div>
+                        <ul class="desc-list">
+                            <li>오후 <span class="highlight">My Taebaek Project</span> — 주제·역할·인터뷰 연습</li>
+                            <li>Mini-Olympics 라운드 · 프로젝트 중간 점검</li>
+                            <li>16:30 귀가</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-house"></i> <strong>숙박 없음 · 매일 귀가 (통학형)</strong></div>
                     </td>
-                    <td class="col-meal">중</td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">가정</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">도시락<span class="meal-sub">또는 단체식</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">가정</div></div>
+                        </div>
+                    </td>
                 </tr>
-                <tr>
-                    <td class="col-date">3일차</td>
+                <tr class="day-divider">
+                    <td class="col-date"><strong>3일차</strong><br>Global<br>Ambassador</td>
                     <td class="col-desc">
-                        <div><span class="time-tag">오전</span>발표 준비 · 사후 체크</div>
-                        <div><span class="time-tag">오후</span>Global Ambassador 발표 · 수료식 · 귀가</div>
+                        <div class="time-flow"><span class="time-tag">09:00</span> 등원 · 발표 리허설</div>
+                        <div class="time-flow"><span class="time-tag">10:00</span> 프로젝트 마무리 — 퀴즈·짧은 팜플렛 · 사후 말하기 체크</div>
+                        <ul class="desc-list">
+                            <li>중식 후 <span class="highlight">「Global Ambassador」 최종 발표</span> · 원어민 피드백 (학부모·학교 초청 가능)</li>
+                            <li>수료식 — 수료증 · 미니올림픽 점수 공개 · 단체 사진</li>
+                            <li>정리 후 16:00~16:30 귀가</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-house"></i> <strong>숙박 없음 · 캠프 종료 · 귀가</strong></div>
                     </td>
-                    <td class="col-meal">중</td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">가정</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">도시락<span class="meal-sub">또는 단체식</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">가정</div></div>
+                        </div>
+                    </td>
                 </tr>
             </tbody>
         </table>
-        <div class="remarks">※ 항공사·호텔이 아닌 교육 캠프 제안서이며, 시설·학사일정에 따라 변동될 수 있습니다.</div>
+        <div class="remarks">※ 상기 일정은 제안 단계의 안이며, 학사일정·시설·중식 운영에 따라 다소 변경될 수 있습니다.<br>※ 교육 캠프 제안서이며, 장소는 시·교육지원청 협의로 1곳을 정합니다.</div>
+        <div class="print-qr-panel">
+            <img src="assets/images/guidebook-qr.png" alt="제안서 QR코드" width="88" height="88">
+            <div>
+                <h3>디지털 제안서 QR</h3>
+                <p>스마트폰으로 스캔하면 웹 제안서(스마트 가이드북)를 열 수 있습니다.</p>
+                <p class="print-qr-url">https://indadady.github.io/EC_taebaek/</p>
+            </div>
+        </div>
         <div class="footer-box">
             <span class="brand-link">[System Powered by TOURMAKER]</span>
             <div class="manager-info"><div class="names">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div></div>
@@ -961,6 +1034,10 @@ window.handlePrint = function() {
     }
     window.print();
 };
+const PRINT_FILENAME = '270720_태백_제안서요약';
+const PAGE_TITLE = document.title;
+window.addEventListener('beforeprint', () => { document.title = PRINT_FILENAME; });
+window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
 
 window.shareLink = async function() {
     const data = { title: '태백시 교육과 | 관내 초등 통학형 영어몰입캠프', text: '태백 관내 학생 전용 3일 통학형 영어몰입캠프 — Speak in Taebaek', url: location.href };
