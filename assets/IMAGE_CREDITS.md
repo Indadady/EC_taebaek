@@ -3,7 +3,7 @@
 | File | Source | Note |
 |------|--------|------|
 | `hero.jpg` | Wikimedia Commons — [Panoramic view of Taebaek City.jpg](https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taebaek_City.jpg) | 태백시 전경 히어로 |
-| `og-thumb.jpg` | Wikimedia Commons — [Hwangji Pond Taebaek City 20260713 (01).jpg](https://commons.wikimedia.org/wiki/File:Hwangji_Pond_Taebaek_City_20260713_(01).jpg) | 황지연못 · 카톡/SNS 썸네일 (hero와 별도) |
+| `og-thumb.jpg` | `EnglishCamp_taebaek` 자산 (황지연못) | 카톡/SNS 썸네일 · hero와 별도 · `?v=20261203` 캐시 갱신 |
 | `venue.jpg` | Wikimedia Commons — [Taebaek City Hall.JPG](https://commons.wikimedia.org/wiki/File:Taebaek_City_Hall.JPG) | 장소·운영 섹션 |
 | `tourmaker-logo.png` | 투어메이커 공식 로고 | 헤더·푸터 |
 
